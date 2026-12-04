@@ -19,6 +19,7 @@
     "“그런 미국식 퓨전 요리는 중국 요리라고 할 수 없습니다.”",
     "“굳이 그런 걸 만들라고 하신다면, 차라리 지금 귀국하겠습니다!”"
   ];
+  const pages = [lines.slice(0,3).join("\n"), lines.slice(3,7).join("\n"), lines.slice(7,12).join("\n"), lines.slice(12).join("\n")];
   const leaving = [
     "서복이 막 밖으로 나가려 하자, 자이드가 입을 열었다.",
     "“당신의 소신에 마음이 움직였어요.”",
@@ -29,7 +30,7 @@
     const scene = document.createElement("section");
     scene.className = "tasting-scene"; scene.lang = "ko"; scene.tabIndex = -1;
     scene.setAttribute("aria-label", "용식당, 첫 요리와 선택");
-    scene.innerHTML = '<div class="tasting-art"><img src="../js/images/restaurant-tasting-wide-v2.jpg" alt="식당 안에서 음식을 맛보는 자이드와 서복" class="is-visible" draggable="false"><img src="../js/images/restaurant-tasting-close-v2.jpg" alt="요리 한 상 앞에서 나누는 대화" draggable="false"></div><div class="tasting-wash"></div><p class="tasting-prose" aria-live="polite"></p><div class="tasting-choices" hidden><h2>이곳에 남아 요리사로 계속 일하시겠습니까?</h2><div class="tasting-choice-row"><button type="button" data-choice="leave">지금 떠나기로 한다.</button><button type="button" data-choice="stay">소신을 지키며 사장을 설득해 본다.</button></div></div>';
+    scene.innerHTML = '<div class="tasting-art"><img src="../js/images/restaurant-tasting-wide-v3.jpg" alt="식당 안에서 음식을 맛보는 자이드와 서복" class="is-visible" draggable="false"><img src="../js/images/restaurant-tasting-close-v3.jpg" alt="요리 한 상 앞에서 나누는 대화" draggable="false"></div><div class="tasting-wash"></div><p class="tasting-prose" aria-live="polite"></p><div class="tasting-choices" hidden><h2>이곳에 남아 요리사로 계속 일하시겠습니까?</h2><div class="tasting-choice-row"><button type="button" data-choice="leave">지금 떠나기로 한다.</button><button type="button" data-choice="stay">소신을 지키며 사장을 설득해 본다.</button></div></div>';
     const prose = scene.querySelector(".tasting-prose");
     const choices = scene.querySelector(".tasting-choices");
     const images = scene.querySelectorAll(".tasting-art img");
@@ -39,11 +40,11 @@
       {duration:reduced?0:duration,easing:"ease-in-out",fill:"forwards"}).finished;
     async function show(text, closeUp = true) {
       busy = true;
-      await fade(1,0,280);
+      await fade(1,0,100);
       images[0].classList.toggle("is-visible", !closeUp);
       images[1].classList.toggle("is-visible", closeUp);
       prose.textContent = text;
-      await fade(0,1,800);
+      await fade(0,1,200);
       busy = false;
     }
     async function conclude() {
@@ -66,9 +67,9 @@
         return;
       }
       index++;
-      if (index < lines.length) { await show(lines[index], index >= 3); return; }
+      if (index < pages.length) { await show(pages[index], index >= 1); return; }
       phase = "choice"; busy = true;
-      await fade(1,0,280);
+      await fade(1,0,100);
       choices.hidden = false;
       scene.focus({preventScroll:true});
       busy = false;
@@ -79,7 +80,7 @@
       choices.hidden = true; scene.focus({preventScroll:true});
       window.recordStoryDecision?.("restaurantStay",button.dataset.choice);
       if (button.dataset.choice === "leave") {
-        phase = "branch"; branch = leaving; branchIndex = 0;
+        phase = "branch"; branch = [leaving.join("\n")]; branchIndex = 0;
         await show(branch[0]);
       } else await conclude();
     }));
@@ -88,15 +89,15 @@
       if(event.target.closest("button") || event.altKey || event.ctrlKey || event.metaKey) return;
       if(event.code === "Space" || event.key === "Enter") {event.preventDefault();advance();}
     });
-    document.body.append(scene); prose.textContent = lines[0];
+    document.body.append(scene); prose.textContent = pages[0];
     scene.focus({preventScroll:true});
     if (preview.choices) {
-      phase = "choice"; index = lines.length;
+      phase = "choice"; index = pages.length;
       prose.textContent = "";
       images[0].classList.remove("is-visible"); images[1].classList.add("is-visible");
       choices.hidden = false;
     } else {
-      busy = true; fade(0,1,1000).then(()=>{busy=false;});
+      busy = true; fade(0,1,200).then(()=>{busy=false;});
     }
   };
 })();

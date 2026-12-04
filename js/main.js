@@ -187,6 +187,60 @@
     };
   }
 
+  // Repair only the old ink pixels, retaining the paper and its folds in place.
+  async function arrangePosterHeading(image, flat = false) {
+    const w=image.naturalWidth, h=image.naturalHeight;
+    const canvas=document.createElement("canvas"); canvas.width=w; canvas.height=h;
+    const ctx=canvas.getContext("2d",{willReadFrequently:true});
+    ctx.drawImage(image,0,0);
+    const source=ctx.getImageData(0,0,w,h);
+    const paper=new ImageData(new Uint8ClampedArray(source.data),w,h);
+    const split=flat ? 131/1057 : 143/1057;
+    const erased=new Uint8Array(w*h);
+    const blocks=[
+      {box:[.475,split,.80,.23],dy:-.10},
+      {box:[.52,.06,.84,split],dy:.08}
+    ].map(({box,dy})=>{
+      const mask=new Uint8Array(w*h);
+      const [x1,y1,x2,y2]=box;
+      for(let y=Math.floor(y1*h);y<y2*h;y++)for(let x=Math.floor(x1*w);x<x2*w;x++){
+        const i=(y*w+x)*4, [r,g,b]=source.data.subarray(i,i+3);
+        if(b-r>6 && b-g>1 && r<210){
+          for(let yy=Math.max(Math.floor(y1*h),y-2);yy<=Math.min(Math.ceil(y2*h)-1,y+2);yy++)
+            for(let xx=Math.max(0,x-2);xx<=Math.min(w-1,x+2);xx++){
+              mask[yy*w+xx]=1; erased[yy*w+xx]=1;
+            }
+        }
+      }
+      return {mask,offset:Math.round(dy*h)*w};
+    });
+    // Interpolate from the nearest untouched paper on all four sides of each stroke.
+    for(let p=0;p<erased.length;p++)if(erased[p]){
+      const x=p%w, y=Math.floor(p/w), samples=[];
+      for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){
+        let d=1, xx=x+dx, yy=y+dy;
+        while(xx>=0 && xx<w && yy>=0 && yy<h && erased[yy*w+xx]){d++;xx+=dx;yy+=dy;}
+        if(xx>=0 && xx<w && yy>=0 && yy<h)samples.push({i:(yy*w+xx)*4,weight:1/d});
+      }
+      const total=samples.reduce((v,s)=>v+s.weight,0);
+      if(total)for(let c=0;c<3;c++)paper.data[p*4+c]=Math.round(samples.reduce((v,s)=>v+source.data[s.i+c]*s.weight,0)/total);
+    }
+    const result=new ImageData(new Uint8ClampedArray(paper.data),w,h);
+    const ink=[24,59,101];
+    blocks.forEach(({mask,offset})=>{for(let p=0;p<mask.length;p++)if(mask[p]){
+      const target=p+offset;
+      if(target<0 || target>=w*h)continue;
+      const i=p*4, j=target*4, paperChroma=paper.data[i+2]-paper.data[i];
+      const alpha=clamp((source.data[i+2]-source.data[i]-paperChroma)/(ink[2]-ink[0]-paperChroma));
+      if(alpha<.04)continue;
+      for(let c=0;c<3;c++)result.data[j+c]=Math.round(ink[c]*alpha+result.data[j+c]*(1-alpha));
+    }});
+    ctx.putImageData(result,0,0);
+    const arranged=await loadImage(canvas.toDataURL("image/png"));
+    arranged.headingPaper=paper;
+    return arranged;
+  }
+
   function prepareLayers(original, clean) {
     const w = original.naturalWidth;
     const h = original.naturalHeight;
@@ -197,10 +251,14 @@
     const source = ctx.getImageData(0, 0, w, h);
     ctx.drawImage(clean, 0, 0, w, h);
     const plate = ctx.getImageData(0, 0, w, h);
+    if(original.headingPaper)for(let y=Math.floor(.02*h);y<.235*h;y++){
+      const start=(y*w+Math.floor(.475*w))*4, end=(y*w+Math.ceil(.845*w))*4;
+      plate.data.set(original.headingPaper.data.subarray(start,end),start);
+    }
     const base = new ImageData(new Uint8ClampedArray(source.data), w, h);
     const groups = [
-      { canvas: title, white: false, boxes: [[.19,.035,.47,.135],[.475,.135,.794,.224]] },
-      { canvas: small, white: false, boxes: [[.155,.136,.467,.223],[.52,.07,.835,.135]] },
+      { canvas: title, white: false, boxes: [[.19,.035,.47,.135],[.475,.025,.80,.135]] },
+      { canvas: small, white: false, boxes: [[.155,.136,.467,.223],[.52,.14,.84,.224]] },
       { canvas: quotes, white: true, boxes: [[.155,.71,.418,.855],[.646,.56,.865,.635]] },
     ];
     groups.forEach(group => {
@@ -283,7 +341,7 @@
       flattened.style.webkitMaskImage="none";
       scene.removeAttribute("aria-busy");
       menuReady=true; menuReveal.hidden=false;
-      status.textContent="点击画面，显示右侧菜单"; replay.hidden=false;
+      status.textContent=""; replay.hidden=true;
     }
   }
 
@@ -304,7 +362,7 @@
     flattened.style.webkitMaskImage=flattened.style.maskImage;
     replay.hidden=true; trigger.hidden=false; trigger.disabled=false;
     poster.setAttribute("aria-hidden","true"); scene.removeAttribute("aria-busy");
-    status.textContent="点击纸团，展开故事";
+    status.textContent="";
   }
 
   trigger.addEventListener("click",()=>{
@@ -334,8 +392,10 @@
     if(!document.hidden && busy) {cancelAnimationFrame(raf); raf=requestAnimationFrame(frame);}
   });
   Promise.all([loadImage(PAPER_ASSETS.original),loadImage(PAPER_ASSETS.flatClean),loadImage(PAPER_ASSETS.ball),loadImage(flattened.src),loadImage(menuArt.src)])
-    .then(([original,clean,ballTexture])=>{
+    .then(async ([original,clean,ballTexture,flat])=>{
+      [original,flat]=await Promise.all([arrangePosterHeading(original),arrangePosterHeading(flat,true)]);
       finalOriginal.src=original.src;
+      flattened.src=flat.src;
       paperTexture=prepareLayers(original,clean);
       try { renderer=createRenderer(paperTexture,ballTexture); }
       catch(error) { console.warn("使用兼容展开模式",error); renderer=null; }

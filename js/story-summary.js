@@ -57,12 +57,17 @@
     const panel=(id,title,content)=>`<section class="summary-chapter"><h2><button class="story-option summary-toggle" type="button" aria-expanded="false" aria-controls="summary-${id}" data-panel="${id}">${title}</button></h2><div class="summary-panel" id="summary-${id}" hidden>${content}</div></section>`;
     const collage=(a,b,text)=>`<div class="summary-collage">${image(a[0],a[1],'summary-photo photo-left')}<div class="summary-reading">${text}</div>${image(b[0],b[1],'summary-photo photo-right')}</div>`;
     scene.innerHTML=`<div class="summary-paper"><main class="summary-chapters">
-      ${panel('people','그들은……',collage(['memory-img_3556.jpg','집을 떠나기 전의 기억'],['prison-cola-promise-1.jpg','아이들과 함께한 시간'],`<p>서복은 빚을 갚고 가족에게 돌아가려던 요리사였다. 마준생은 함께 밥을 짓던 동료였고, 사이프와 다른 아이들은 어른들의 전쟁에 휘말린 아이들이었다.</p><p>그들이 원한 것은 집으로 돌아가는 일, 따뜻한 밥 한 끼, 그리고 무사히 눈뜰 수 있는 내일뿐이었다.</p><blockquote>“네 아이들도 아니잖아.”<br>“그래도 아이들이잖아.”</blockquote>`))}
-      ${panel('survivors','살아남은 그들',collage(['prison-homecoming-d-2.jpg','귀국 후 가족과의 재회'],['prison-reunion-d-4.jpg','조리대 앞의 요리사'],`<p>살아남는 것은 전쟁에서 벗어나기 위한 첫걸음이다.</p><p>재회의 결말에서 서복은 마침내 가족의 곁으로 돌아간다. 이십 년 뒤, 사이프도 요리사가 되어 그들이 함께한 기억을 지켜 간다.</p><p>한 끼의 밥과 배운 솜씨는 한때 보살핌을 받았던 이들에게 삶을 이어 갈 힘이 되었다.</p>`))}
-      ${panel('waiting','아직 대피하지 못한 그들',collage(['prison-self-escape-e-1.jpg','달빛 아래 텅 빈 그네'],['prison-self-escape-e-3.jpg','멀어져 가는 차'],`<p>누군가는 떠났고, 누군가는 그곳에 남겨졌다.</p><p>또 다른 갈래에서 서복과 사이프는 함께 도망쳤지만, 아이들은 그곳에 영원히 남겨졌다. 떠난 이들의 도주는 끝났지만, 남겨진 이들의 기다림에는 아직 끝이 없다.</p><p>이야기의 시선은 함께 떠나지 못한 이들에게도 머물러야 한다.</p>`))}
-      ${panel('peace','평화로 돌아온 그들',collage(['prison-homecoming-d-3.jpg','집으로 돌아온 뒤의 식탁'],['prison-reunion-d-1.jpg','메뉴에 적힌 서복 후이판'],`<p>평화는 다시 가족과 둘러앉는 일, 마음 놓고 밥을 짓는 일, 내일을 위해 더는 도망치지 않아도 되는 삶이다.</p><p>한때 국경에 심었던 선의는 ‘서복 후이판’이라는 이름 속에 남았다. 오랜 세월 뒤, 한 식당이 헤어졌던 사람들과 기억을 다시 만나게 한다.</p>`))}
-      ${panel('memory','PTSD를 안고 살아가는 그들',collage(['prison-homecoming-d-4.jpg','지난날을 돌아보는 서복'],['prison-village-night-2.jpg','꿈속에서 여전히 함께인 동료들'],`<p>평화로운 일상으로 돌아왔어도 전쟁의 기억이 사라진 것은 아니었다.</p><p>서복은 가끔 같은 꿈을 꾼다. 사이프와 준생이 살아 있고, 모두 다시 룽 식당으로 돌아온 꿈이다. 이십 년이 지났어도 상실과 그리움은 여전히 꿈속으로 돌아온다.</p><p>반복되는 꿈은 살아남은 이가 쉽게 내려놓지 못하는 기억을 보여 준다.</p>`))}
-      ${panel('choices','이름 너머의 육신',`<div class="summary-profile-head"><p>서복이라는 이름 너머에서, 당신도 <strong>${data.rows.length}번의 갈림길</strong>을 지나왔습니다.</p><p class="summary-note">이 그림은 이번 이야기에서 드러난 선택의 경향을 기록합니다. 성격 검사나 옳고 그름의 점수는 아닙니다.</p></div><div class="summary-profile"><div><div class="summary-radar">${radar(data.scores)}</div><button class="story-option summary-download" type="button">선택의 그림 저장하기</button></div><div class="summary-profile-copy"><h3>이번 이야기의 선택</h3><div class="summary-bars"></div><p class="summary-note">공감: 타인의 처지를 살피는 방향 · 책임: 선택의 결과를 짊어지는 방향 · 행동: 위험 속에서 움직이는 방향 · 신중: 자신과 동료의 안전을 지키는 방향 · 신뢰: 타인의 말과 관계를 믿는 방향</p></div></div><div class="summary-trail"><h3>지나온 갈림길 돌아보기</h3><p class="summary-note">각 선택을 누르면 그 순간까지의 누적 그림을 볼 수 있습니다. 겪지 않은 선택은 계산하지 않습니다.</p><button class="story-option" type="button" data-step="all">전체 선택</button>${data.rows.map((r,i)=>`<button class="story-option summary-trail-step" type="button" data-step="${i}"><span>${String(i+1).padStart(2,'0')} · ${r.label}</span><strong>${r.text}</strong></button>`).join('')}${!data.rows.length?'<p>현재 미리보기에는 선택 기록이 없습니다. 이야기의 한 갈래를 마치면 실제 기록이 표시됩니다.</p>':''}<p class="summary-note">각 방향은 완료한 선택의 서사 가중치(1–5)의 평균을 100 기준으로 환산한 값으로, 이번 이야기를 돌아보기 위한 것입니다.</p></div>`)}
+      ${panel('people','그들은……',`<div class="summary-people-scatter">
+        <div class="summary-scatter-photos" aria-label="고향을 떠난 사람들의 사진">
+        ${[[0,0,185,209,23.5,0,15,-3],[0,212,237,188,4,30,18,2],[0,402,185,277,10,57,14,-2],[186,0,246,207,60.5,1,18,3],[434,0,240,365,79,29,15,-2],[372,660,302,238,74,61,18,2],[0,680,174,216,27.5,81,14,3],[490,915,184,285,57.5,80,14,-3]].map(([x,y,w,h,left,top,width,angle])=>`<figure style="--left:${left}%;--top:${top}%;--width:${width}%;--angle:${angle}deg;aspect-ratio:${w}/${h}"><img src="../js/images/summary-people-collage.jpg" alt="" loading="lazy" style="width:${675/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%"></figure>`).join('')}
+        </div>
+        <div class="summary-reading summary-scatter-copy"><p>그들은 전쟁에서 살아남은 사람들입니다. 집을 잃은 아이들이자, 사랑하는 가족을 잃은 부모이며, 고향을 떠날 수밖에 없었던 평범한 사람들입니다. 한때 그들도 우리처럼 평범한 일상과 익숙한 거리, 그리고 미래에 대한 기대를 품고 살았습니다. 그러나 전쟁은 이 모든 것을 바꾸어 놓았습니다.</p><p>전쟁의 불길이 차츰 잦아들어도, 그들은 여전히 무너진 집과 되돌릴 수 없는 상실, 그리고 불확실한 내일을 마주해야 합니다. 누군가는 고향으로 돌아가기를 선택하고, 누군가는 낯선 땅에서 새롭게 뿌리를 내리며, 누군가는 끝내 이루어질 수 없는 재회를 평생 기다립니다.</p></div>
+      </div>`)}
+      ${panel('survivors','살아남은 그들',`<div class="summary-people-lead"><strong>우리에게 이야기는 끝났습니다.</strong><strong>그들에게 삶은 이제 시작입니다.</strong></div><div class="summary-people-details"><div class="summary-reading"><p>이야기는 끝났지만, 그들의 삶은 여전히 계속됩니다.</p><p>2025년 전 세계 약 1,470만 명의 난민과 국내실향민이 고향으로 돌아갔습니다. 하지만 고향으로 돌아간다고 해서 예전의 삶으로 돌아가는 것은 아닙니다. 시리아에서는 조사에 참여한 귀환 난민과 국내실향민의 약 15%가 돌아와 보니 집이 파괴되어 있었다고 답했습니다. 익숙했던 거리와 집, 일상의 일부는 이미 사라져 버렸습니다.</p><p>누군가는 폐허 속에서 집을 다시 짓고, 누군가는 낯선 나라에서 새로운 삶을 시작하며, 누군가는 여전히 가족과 다시 만날 날을 기다립니다. 그들에게 전쟁의 영향은 총성이 멎는다고 사라지지 않습니다.</p><p>그들은 전쟁의 생존자이자, 한때 우리와 마찬가지로 가족과 꿈, 평범한 일상을 지녔던 사람들입니다.</p><p>살아남았다는 것은 고통이 끝났다는 뜻이 아닙니다. 또 다른 고단한 삶의 시작입니다.</p><div class="summary-people-sources"><p>자료 출처</p><ul><li>1,470만 명의 귀환: UNHCR, <a href="https://www.unhcr.org/global-trends" target="_blank" rel="noopener noreferrer">Global Trends 2025</a> (2026년 6월).</li><li>시리아의 조사 대상 귀환민 약 15%가 주택 파괴를 보고: UNHCR, <a href="https://dataviz.unhcr.org/product-gallery/2025/12/coming-home/" target="_blank" rel="noopener noreferrer">Coming Home</a> (2025년 12월).</li></ul></div></div></div>`)}
+      ${panel('waiting','아직 대피하지 못한 그들',`<div class="summary-reading summary-waiting-copy"><p>그들은 여전히 전쟁 속에서 살아가는 사람들입니다. 누군가는 고령이나 질병 때문에 떠날 수 없고, 누군가는 경제적 여건이 부족해 피란하지 못하며, 누군가는 가족과 고향을 지키기 위해 남기를 선택합니다.</p><p>익숙했던 거리가 폐허가 되고 식량과 물, 의료 자원이 점점 부족해질 때, 평범했던 일상마저 먼 소망이 됩니다. 그들에게 생존은 더 이상 당연한 일이 아니라, 매일 마주해야 하는 어려운 과제입니다.</p><p>모든 사람에게 전쟁을 피해 떠날 기회가 주어지는 것은 아닙니다. 모든 사람에게 선택할 권리가 있는 것도 아닙니다.</p><p class="summary-waiting-emphasis"><strong>세상의 시선이 서서히 멀어져도, 그들은 여전히 그 안에 있습니다.</strong></p><h3>실제 통계 | 여전히 자국 안에 머무는 사람들</h3><p>유엔난민기구(UNHCR)에 따르면, 2025년 말 기준 전 세계 약 6,870만 명이 분쟁과 폭력으로 인해 자국 내에서 삶의 터전을 잃었습니다. 이들은 집을 떠났지만 국경을 넘지는 않은 국내실향민으로, 여전히 생존과 안전의 문제에 직면해 있습니다.</p></div><section class="summary-idp-chart" aria-label="2025년 말 분쟁과 폭력으로 인한 국내실향민 통계"><p class="summary-idp-eyebrow">INTERNALLY DISPLACED PEOPLE</p><strong class="summary-idp-total" data-idp-total>0</strong><p>전 세계 분쟁과 폭력으로 인한 국내실향민 수</p><hr><h3>국가별 국내실향민 수 비교</h3><p class="summary-note">2025년 말 기준 · 단위: 만 명</p>${[['수단 / Sudan',910],['콜롬비아 / Colombia',720],['시리아 / Syria',600],['예멘 / Yemen',480],['아프가니스탄 / Afghanistan',440]].map(([label,value])=>`<div class="summary-idp-row" data-value="${value}"><div class="summary-idp-label"><span>${label}</span><strong data-idp-value>0만 명</strong></div><div class="summary-idp-track"><span class="summary-idp-fill"></span></div></div>`).join('')}<p class="summary-note summary-idp-source">자료: <a href="https://www.unhcr.org/global-trends" target="_blank" rel="noopener noreferrer">UNHCR · Global Trends 2025</a>, <a href="https://www.nrc.no/news/2026/conflict-and-violence-become-the-leading-driver-of-internal-displacements" target="_blank" rel="noopener noreferrer">NRC / IDMC · Global Report on Internal Displacement 2026</a></p></section>`)}
+      ${panel('peace','평화로 돌아온 그들',`<div class="summary-reading summary-peace-stories"><article><h3>01. Waled — 다시 미래를 품다</h3><p class="summary-peace-route">시리아 → 키프로스</p><blockquote><strong>“아이들이 학교에 다니며 교육을 받고, 미래에 희망을 품을 수 있어 기쁩니다.”</strong></blockquote><p>Waled와 아내 Hana는 시리아에서 식당을 운영했습니다. 그러나 전쟁으로 여덟 자녀와 함께 고향을 떠나야 했습니다. 키프로스에 도착한 뒤 삶을 다시 일구는 일은 쉽지 않았지만, 아이들은 마침내 비교적 안전한 환경에서 교육을 받을 수 있게 되었습니다. 이들에게 평화란 아이들이 자신만의 미래를 가질 수 있다는 뜻입니다.</p><p class="summary-peace-source">출처: 유엔난민기구(UNHCR), Waled와 Hana의 실제 인터뷰 · <a href="https://www.unhcr.org/cy/news/stories/meet-waled-and-hana-parents-8-children-former-restaurateurs-refugees-idlib-syria" target="_blank" rel="noopener noreferrer">UNHCR Cyprus</a></p></article><article><h3>02. Ekhlas — 삶의 의미를 다시 찾다</h3><p class="summary-peace-route">수단 → 미국</p><blockquote><strong>“난민도 다른 사람들과 마찬가지로, 그저 안전한 곳에서 살고 싶을 뿐입니다.”</strong></blockquote><p>수단을 떠나 피란한 Ekhlas는 미국에서 다시 교육을 받기 시작했습니다. 고등학교와 대학을 졸업한 뒤 대학원에서 학업을 이어 갔습니다. 이후 자신에게 도움을 주었던 학교로 돌아가 자원봉사 교사로 일하며, 자신을 받아 준 지역사회에 보답했습니다.</p><p class="summary-peace-source">출처: 유엔난민기구(UNHCR), Ekhlas의 실제 인터뷰 · <a href="https://www.unhcr.org/us/node/26297" target="_blank" rel="noopener noreferrer">UNHCR US</a></p></article><article><h3>03. Raed — 두려움 없는 삶</h3><p class="summary-peace-route">시리아 → 스페인</p><p>2025년 6월, Raed는 아내와 두 딸과 함께 스페인에 재정착했습니다. 전쟁과 피란을 겪은 두 아이는 마침내 다시 학교에 다니며 새로운 언어를 배우기 시작했습니다. 두 아이는 각각 의사와 조종사가 되는 꿈을 키우고 있습니다.</p><p>Raed에게 아이들이 두려움 없이 자랄 수 있다는 안전감은 하나의 ‘보물’입니다.</p><p class="summary-peace-source">출처: 유엔난민기구(UNHCR), <a href="https://www.unhcr.org/europe/news/stories/aleppo-barcelona-renewed-hope-syrian-refugee-family" target="_blank" rel="noopener noreferrer">From Aleppo to Barcelona · UNHCR Europe</a></p></article></div>`)}
+      ${panel('memory','PTSD를 안고 살아가는 그들',`<div class="summary-reading summary-ptsd-copy"><p>그들은 이미 전장을 떠났지만, 전쟁은 아직 그들을 떠나지 않은 듯합니다.</p><p>갑작스러운 소리, 밤마다 되풀이되는 악몽, 익숙한 냄새, 심지어 평범한 일상의 한 장면마저도 과거의 상처를 되살릴 수 있습니다. 안전한 곳에 있어도 어떤 이들은 여전히 두려움과 불안에서 벗어나기 어렵습니다.</p><p>심각한 외상 사건을 겪은 뒤 나타날 수 있는 이러한 정신건강 문제를 외상 후 스트레스 장애(PTSD)라고 합니다. 일부 전쟁 생존자에게 신체적으로 전장을 떠났다는 것이 마음까지 그곳에서 벗어났음을 뜻하지는 않습니다.</p><p>그들은 평화로운 삶에 다시 적응하려 애쓰며, 과거를 마주하고 신뢰를 쌓으며 안전감을 되찾는 법을 배우고 있습니다.</p><p class="summary-ptsd-emphasis"><strong>어떤 전쟁은 현실에서 끝나도, 기억 속에서는 계속됩니다.</strong></p></div><section class="summary-ptsd-chart" data-ptsd-chart="pie" aria-label="무력 분쟁을 경험한 성인 실향민의 PTSD 추정 유병률 31퍼센트"><p class="summary-idp-eyebrow">POST-TRAUMATIC STRESS DISORDER</p><strong class="summary-ptsd-total" data-ptsd-number="31">0%</strong><p>무력 분쟁을 경험한 성인 실향민의 PTSD 추정 유병률</p><div class="summary-ptsd-pie" role="img" aria-label="PTSD 추정 유병률 31퍼센트, 그 외 69퍼센트"><strong class="summary-ptsd-slice" data-ptsd-number="31">0%</strong><strong class="summary-ptsd-rest" data-ptsd-number="69">0%</strong></div><div class="summary-ptsd-legend"><p><span><i></i>PTSD 진단 기준에 해당하는 집단</span><strong data-ptsd-number="31">0%</strong></p><p><span><i class="summary-ptsd-muted"></i>PTSD 진단 기준에 해당하지 않는 집단</span><strong data-ptsd-number="69">0%</strong></p></div><p class="summary-note">자료: <a href="https://pubmed.ncbi.nlm.nih.gov/35487232/" target="_blank" rel="noopener noreferrer">Mental health of migrants with pre-migration exposure to armed conflict: a systematic review and meta-analysis (2022)</a></p></section><section class="summary-ptsd-chart" data-ptsd-chart="bars" aria-label="같은 연구의 정신건강 장애별 추정 유병률 비교"><h3>다른 정신건강 장애와의 비교</h3>${[['외상 후 스트레스 장애 (PTSD)',31],['주요우울장애 (Depression)',25],['범불안장애 (Anxiety)',14]].map(([label,value])=>`<div class="summary-ptsd-row" data-ptsd-value="${value}"><div class="summary-idp-label"><span>${label}</span><strong data-ptsd-number="${value}">0%</strong></div><div class="summary-idp-track"><span class="summary-ptsd-fill"></span></div></div>`).join('')}<p class="summary-note">자료: <a href="https://pubmed.ncbi.nlm.nih.gov/35487232/" target="_blank" rel="noopener noreferrer">동일한 2022년 체계적 문헌고찰 및 메타분석</a>. 여러 장애가 함께 나타날 수 있으므로 이 비율들은 서로 더하거나 하나의 원그래프로 합칠 수 없습니다.</p></section><div class="summary-reading summary-ptsd-closing"><p>무력 분쟁을 경험한 성인 실향민 100명 가운데 약 31명이 외상 후 스트레스 장애를 겪는 것으로 추정됩니다.</p><p>이 숫자 뒤에는 편히 잠들지 못하는 수많은 밤과 되풀이해 떠오르는 기억, 그리고 일상으로 돌아가기 위한 힘겨운 과정이 있습니다.</p><p>전쟁이 남기는 상처는 눈에 보이는 것만이 아닙니다. 기억 깊숙이 숨겨진 상처 역시 발견되고, 이해받고, 치유되어야 합니다.</p><p><strong>전쟁을 멈추는 것은 평화를 향한 첫걸음일 뿐입니다.</strong></p></div>`)}
+      ${panel('choices','이름 너머의 육신',`<section class="summary-human-intro"><div class="summary-human-background" aria-hidden="true">그들 역시<br>이 세상 대부분의<br>우리와 같습니다</div><div class="summary-human-message"><p>사상자 수로 기록되기 전,</p><p>그들에게도 저마다의 이름과 삶, 꿈이 있었습니다.</p><p>그들도 한때 우리처럼 내일을 기다렸습니다.</p></div><p class="summary-human-english">THEY WERE JUST LIKE US.</p></section><div class="summary-original-choices"><div class="summary-profile-head"><p>서복이라는 이름 너머에서, 당신도 <strong>${data.rows.length}번의 갈림길</strong>을 지나왔습니다.</p><p class="summary-note">이 그림은 이번 이야기에서 드러난 선택의 경향을 기록합니다. 성격 검사나 옳고 그름의 점수는 아닙니다.</p></div><div class="summary-profile"><div><div class="summary-radar">${radar(data.scores)}</div><button class="story-option summary-download" type="button">선택의 그림 저장하기</button></div><div class="summary-profile-copy"><h3>이번 이야기의 선택</h3><div class="summary-bars"></div><p class="summary-note">공감: 타인의 처지를 살피는 방향 · 책임: 선택의 결과를 짊어지는 방향 · 행동: 위험 속에서 움직이는 방향 · 신중: 자신과 동료의 안전을 지키는 방향 · 신뢰: 타인의 말과 관계를 믿는 방향</p></div></div><div class="summary-trail"><h3>지나온 갈림길 돌아보기</h3><p class="summary-note">각 선택을 누르면 그 순간까지의 누적 그림을 볼 수 있습니다. 겪지 않은 선택은 계산하지 않습니다.</p><button class="story-option" type="button" data-step="all">전체 선택</button>${data.rows.map((r,i)=>`<button class="story-option summary-trail-step" type="button" data-step="${i}"><span>${String(i+1).padStart(2,'0')} · ${r.label}</span><strong>${r.text}</strong></button>`).join('')}${!data.rows.length?'<p>현재 미리보기에는 선택 기록이 없습니다. 이야기의 한 갈래를 마치면 실제 기록이 표시됩니다.</p>':''}<p class="summary-note">각 방향은 완료한 선택의 서사 가중치(1–5)의 평균을 100 기준으로 환산한 값으로, 이번 이야기를 돌아보기 위한 것입니다.</p></div></div>`)}
       </main></div>`;
     function updateChart(step) {
       const values=step==='all'?data.scores:data.frames[Number(step)]?.scores||data.scores;
@@ -71,9 +76,79 @@
       scene.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.step===String(step))));
       scene.querySelector('.summary-profile-copy h3').textContent=step==='all'?'이번 이야기의 선택':`${Number(step)+1}번째 갈림길까지`;
     }
+    let waitingObserver=null, waitingFrame=0;
+    function animateWaitingChart(open) {
+      waitingObserver?.disconnect(); cancelAnimationFrame(waitingFrame);
+      const chart=scene.querySelector('.summary-idp-chart');
+      chart.classList.remove('is-visible');
+      const rows=[...chart.querySelectorAll('.summary-idp-row')];
+      const total=chart.querySelector('[data-idp-total]');
+      total.textContent='0';
+      rows.forEach(row=>{row.querySelector('.summary-idp-fill').style.width='0%';row.querySelector('[data-idp-value]').textContent='0만 명';});
+      if(!open)return;
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start=()=>{
+        chart.classList.add('is-visible');
+        let startTime=null;
+        const ease=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),3);
+        function frame(now){
+          if(!scene.isConnected||scene.querySelector('#summary-waiting').hidden)return;
+          if(startTime===null)startTime=now;
+          const elapsed=now-startTime;
+          total.textContent=Math.round(68700000*ease(reduced?1:(elapsed-350)/2600)/10000)*10000;
+          total.textContent=Number(total.textContent).toLocaleString('en-US');
+          rows.forEach((row,i)=>{
+            const value=Number(row.dataset.value),progress=ease(reduced?1:(elapsed-450-i*180)/2600);
+            row.querySelector('.summary-idp-fill').style.width=`${value/910*100*progress}%`;
+            row.querySelector('[data-idp-value]').textContent=`${Math.round(value*progress).toLocaleString('ko-KR')}만 명`;
+          });
+          if(!reduced&&elapsed<3800)waitingFrame=requestAnimationFrame(frame);
+        }
+        waitingFrame=requestAnimationFrame(frame);
+      };
+      waitingObserver=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting)){waitingObserver.disconnect();start();}
+      },{root:scene,threshold:.1});
+      waitingObserver.observe(chart);
+    }
+    let ptsdObserver=null, ptsdFrames=[], ptsdRun=0;
+    function animatePtsdCharts(open){
+      ptsdObserver?.disconnect();ptsdFrames.forEach(cancelAnimationFrame);ptsdFrames=[];
+      const run=++ptsdRun,charts=[...scene.querySelectorAll('[data-ptsd-chart]')];
+      const closing=scene.querySelector('.summary-ptsd-closing');closing.classList.remove('is-visible');
+      charts.forEach(chart=>{
+        chart.classList.remove('is-visible');chart.querySelectorAll('[data-ptsd-number]').forEach(el=>el.textContent='0%');
+        chart.querySelector('.summary-ptsd-pie')?.style.setProperty('--ptsd-angle','0deg');
+        chart.querySelectorAll('.summary-ptsd-fill').forEach(el=>el.style.width='0%');
+      });
+      if(!open)return;
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,completed=new Set(),started=new Set();
+      function start(chart){
+        if(started.has(chart))return;started.add(chart);
+        chart.classList.add('is-visible');let startTime=null;
+        function frame(now){
+          if(run!==ptsdRun||!scene.isConnected||scene.querySelector('#summary-memory').hidden)return;
+          if(startTime===null)startTime=now;
+          const progress=reduced?1:Math.max(0,Math.min(1,(now-startTime-300)/2800));
+          const eased=1-Math.pow(1-progress,3);
+          chart.querySelectorAll('[data-ptsd-number]').forEach(el=>el.textContent=`${Math.round(Number(el.dataset.ptsdNumber)*eased)}%`);
+          chart.querySelector('.summary-ptsd-pie')?.style.setProperty('--ptsd-angle',`${31*3.6*eased}deg`);
+          chart.querySelectorAll('[data-ptsd-value]').forEach(row=>row.querySelector('.summary-ptsd-fill').style.width=`${Number(row.dataset.ptsdValue)*eased}%`);
+          if(progress<1)ptsdFrames.push(requestAnimationFrame(frame));
+          else{completed.add(chart);if(completed.size===charts.length)closing.classList.add('is-visible');}
+        }
+        ptsdFrames.push(requestAnimationFrame(frame));
+      }
+      ptsdObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+        if(entry.isIntersecting){ptsdObserver.unobserve(entry.target);if(entry.target.dataset.ptsdChart==='bars')start(charts[0]);start(entry.target);}
+      }),{root:scene,threshold:.15});
+      charts.forEach(chart=>ptsdObserver.observe(chart));
+    }
     scene.querySelectorAll('.summary-toggle').forEach(b=>b.addEventListener('click',()=>{
       const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));
       scene.querySelector('#summary-'+b.dataset.panel).hidden=!open;
+      if(b.dataset.panel==='waiting')animateWaitingChart(open);
+      if(b.dataset.panel==='memory')animatePtsdCharts(open);
     }));
     scene.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>updateChart(b.dataset.step)));
     scene.querySelector('.summary-download').addEventListener('click',()=>{

@@ -134,26 +134,34 @@
   function showDialog(title,html){$("dialog-title").textContent=title;$("dialog-content").innerHTML=html;if(!dialog.open)dialog.showModal();}
   function closeDialog(){if(dialog.open)dialog.close();}
   function showHelp(){
-    showDialog(tr("如何进入这段记忆","기억을 읽는 방법"),`<p>${tr("点击画面逐段阅读，轻点桌上的灯推进夜晚。在这一版中，只制作餐馆日常及战争后的第一次去留选择。","화면을 눌러 한 단락씩 읽고, 탁상등을 눌러 밤을 이어 갑니다. 이번 버전은 식당의 일상과 전쟁 뒤 첫 번째 선택까지만 담았습니다.")}</p><p>${tr("进度会自动保存在本机浏览器。上一页可以回看并改选；右上角可切换中文、韩文和声音。数字键 1 / 2 选择，空格翻页。","진행은 이 브라우저에 자동 저장됩니다. 이전 페이지로 돌아가 다른 선택을 할 수 있습니다. 언어와 소리는 위에서 바꿀 수 있습니다. 숫자 1 / 2는 선택, 스페이스는 다음 페이지입니다.")}</p><p>${tr("创伤负荷、道德重负、连结是虚构的叙事指标，用来呈现人物处境；不是临床量表，也不给玩家的道德打分。","기억의 충격, 마음의 무게, 연결은 인물의 상황을 나타내는 허구의 서사 지표입니다. 임상 척도나 플레이어의 도덕 점수가 아닙니다.")}</p><label class="setting-row"><input id="gentle-setting" type="checkbox" ${prefs.gentle?"checked":""}> ${tr("柔和画面，减少震动与动态效果","부드러운 화면: 흔들림과 움직임 줄이기")}</label><button class="dialog-primary" id="help-begin">${tr("继续阅读","계속 읽기")}</button>`);
-    $("gentle-setting").addEventListener("change",e=>{prefs.gentle=e.target.checked;savePrefs();});
-    $("help-begin").onclick=()=>{closeDialog();if(!active)start();};
+    showDialog(tr("龙餐馆 · 阅读说明","용식당 · 이야기 안내"),`<p>${tr("跟随厨师徐福，与马俊生、赛夫一起经历龙餐馆的开业、战火中的囚禁、战士学校的试炼与绝境逃亡，回望战争之后留下的记忆。","요리사 서복을 따라 마준생, 사이프와 함께 용식당의 개업부터 전쟁 속 수감, 전사 학교의 시련과 탈출을 지나 전쟁 이후에 남은 기억을 돌아봅니다.")}</p><p>${tr("点击画面逐段阅读，也可按 Enter 或空格继续。出现选项时，请点击你的选择；鼠标移到选项上会出现手绘圈线。不同选择会通向 A–F 六种结局，各分支结束后进入统一的故事主题总结。","화면을 눌러 한 단락씩 읽습니다. Enter 또는 스페이스 키로도 계속할 수 있습니다. 선택지가 나타나면 원하는 답을 클릭하세요. 마우스를 올리면 손으로 그린 원과 밑줄이 나타납니다. 선택에 따라 A–F 여섯 결말로 이어지며, 각 갈래가 끝나면 공통 주제 정리 화면으로 들어갑니다.")}</p><p>${tr("从“开始游戏”进入完整故事；从“目录”可直接进入五个部分对应的剧情起点。","‘게임 시작’에서 전체 이야기를 시작하거나, ‘목차’에서 다섯 부분의 시작 장면으로 바로 이동할 수 있습니다.")}</p><button class="story-option dialog-primary" id="help-begin">${tr("关闭说明","안내 닫기")}</button>`);
+    $("help-begin").onclick=closeDialog;
+    $("dialog-title").tabIndex=-1;$("dialog-title").focus({preventScroll:true});
   }
+  const storyChapters=[
+    {zh:"烟火初燃：龙餐馆的开业",ko:"불씨가 피어나다: 용식당의 개업",entry:"showRestaurantEntrance"},
+    {zh:"暗隙初生：第一次身陷囹圄",ko:"어둠이 스미다: 첫 번째 수감",entry:"showRestaurantRaid"},
+    {zh:"炼狱试炼：战士学校的囚笼",ko:"연옥의 시련: 전사 학교의 감옥",entry:"showPrisonSchoolTransport"},
+    {zh:"风途奔逃：绝境里的求生之路",ko:"도주하는 길: 절망 속 생존의 여정",entry:"showPrisonFridayEscape"},
+    {zh:"尘事余响：岁月后记",ko:"삶의 여운: 세월의 후일담",entry:"showPrisonHomecomingD"}
+  ];
   function showChapters(){
-    const current=state||stored()?.state;
-    showDialog(tr("这一段的记忆","이 장면의 기억"),`<p>${tr("已读章节可以回看。未抵达的章节会随故事逐渐展开。","읽은 장으로 돌아갈 수 있습니다. 아직 닿지 않은 장은 이야기를 따라 열립니다.")}</p><div class="chapter-list">${STORY.chapters.map((ch,i)=>{
-      if(i<1||i>2)return "";
-      const visited=!!current?.visited.some(id=>STORY.nodes[id].ch===i);
-      return `<button data-chapter="${i}" ${visited?"":"disabled"}><b>${i===0?"00":String(i).padStart(2,"0")}</b><span>${esc(txt(ch))}</span><small>${visited?tr("已抵达","읽음"):tr("未抵达","아직")}</small></button>`;
-    }).join("")}</div>`);
-    dialog.querySelectorAll("[data-chapter]").forEach(b=>b.onclick=()=>{
-      if(!state){const data=stored();if(!data)return;state=data.state;history=data.history;}
-      const ch=Number(b.dataset.chapter);let index=history.findIndex(s=>STORY.nodes[s.id].ch===ch);
-      if(index>=0){state=copy(history[index]);history=history.slice(0,index);save();}
-      closeDialog();openGame();render();
+    showDialog(tr("目录","목차"),`<p>${tr("点击章节，直接进入对应剧情，并从该处继续阅读。","장을 누르면 해당 이야기의 시작 장면으로 이동하며, 그곳에서 계속 읽을 수 있습니다.")}</p><div class="chapter-list">${storyChapters.map((ch,i)=>`<button type="button" class="story-option" data-story-chapter="${i}"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(txt(ch))}</span></button>`).join("")}</div>`);
+    dialog.querySelectorAll("[data-story-chapter]").forEach(b=>b.onclick=()=>{
+      const ch=storyChapters[Number(b.dataset.storyChapter)];
+      if(typeof window[ch.entry]!=="function")return;
+      const wasOpeningHidden=opening.hidden, wasViewHidden=view.hidden, wasActive=active;
+      closeDialog();opening.hidden=true;view.hidden=true;active=false;
+      const restore=()=>{opening.hidden=wasOpeningHidden;view.hidden=wasViewHidden;active=wasActive;showChapters();};
+      try{
+        // Enter existing scenes directly, without inventing any skipped choices.
+        Promise.resolve(window[ch.entry](null,{preview:true})).then(moved=>{if(moved===false)restore();}).catch(restore);
+      }catch(_){restore();}
     });
+    $("dialog-title").tabIndex=-1;$("dialog-title").focus({preventScroll:true});
   }
   function showMore(){
-    showDialog(tr("关于这段故事","이 이야기에 관하여"),`<p>${tr("这是一段围绕徐福、马俊生、塞夫与龙餐馆的叙事预览。依据故事书与作业导图，参照新视频制作纸纹、深浅蓝剪纸和通栏场景。","서복, 마준생, 세이프와 용식당을 중심으로 한 분기형 서사 게임입니다. 제공된 이야기책과 흐름도를 바탕으로 종이, 푸른 실루엣, 콜라주 표현을 이어 갑니다.")}</p><p>${tr("本次只做到第一次去留选择。后面的入狱、营地与逃亡还没有接入；选择回家的短结局是互动改编。","이번 버전은 첫 번째 떠남과 머묾의 선택까지만 담았습니다. 감옥, 캠프와 탈출은 아직 연결하지 않았습니다. 귀가 결말은 각색한 분기입니다.")}</p><p>${tr("画面素材提取自《脉络》和《作业导图 1》中的参考图；没有把文档里的规划说明当作游戏内指令。","화면은 제공된 시각 자료와 과제 흐름도에서 추출했습니다. 자료 속 제작 설명은 플레이어에게 내리는 지시로 사용하지 않았습니다.")}</p><div class="resource-links">${STORY.resources.map(r=>`<a href="${r.url}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>`).join("")}</div>`);
+    showDialog(tr("关于这段故事","이 이야기에 관하여"),`<p>어느 날 갑자기 전쟁이 닥친다면, 우리가 당연하게 여겨 온 일상은 어떻게 달라질까요?</p><p>유엔난민기구(UNHCR)의 통계에 따르면, 2026년 6월 말 기준 전 세계 약 1억 1,820만 명이 분쟁, 폭력, 박해 및 기타 이유로 삶의 터전을 떠나야 했습니다. 2025년 말에 이미 전 세계 난민 수는 4,160만 명에 이르렀습니다.</p><p>이 웹사이트는 영화 《용식당에 오신 것을 환영합니다》에서 영감을 받아 제작되었습니다. 몰입형 웹 인터랙티브 서사를 통해 평온한 일상을 살던 평범한 사람들이 전쟁 속에서 상실과 도피, 생존을 위한 몸부림을 겪는 이야기를 전합니다. 스크롤, 클릭, 상황별 선택과 시각적 변화를 통해 사용자가 이야기의 관찰자에서 참여자가 되어, 다양한 상황 속에서 전쟁이 개인의 운명에 미치는 영향을 느낄 수 있도록 했습니다.</p><p>우리가 당연하게 여기는 일상은, 누군가에게는 닿을 수 없는 소망일지도 모릅니다.</p><div class="resource-links">${STORY.resources.map(r=>`<a href="${r.url}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>`).join("")}</div>`);
   }
   function showNotebook(){
     if(!state){start();return;}

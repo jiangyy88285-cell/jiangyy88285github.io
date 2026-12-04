@@ -48,7 +48,7 @@
     async function showNight() {
       if (busy || phase === "night") return;
       clearTimeout(nightTimer); busy = true; phase = "night";
-      await fade(prose,1,0,800);
+      await fade(prose,1,0,250);
       scene.dataset.image = "night";
       prose.textContent = "";
       await showPicture("night",2200);
@@ -65,10 +65,10 @@
       if (phase === "black") {
         phase = "story"; await applyStep(0);
         await fade(blackout,1,0,1600);
-        await fade(prose,0,1,800);
+        await fade(prose,0,1,250);
       } else if (index < steps.length - 1) {
-        await fade(prose,1,0,320); index++; await applyStep();
-        await fade(prose,0,1,900);
+        await fade(prose,1,0,120); index++; await applyStep();
+        await fade(prose,0,1,250);
       } else { busy = false; await showNight(); return; }
       busy = false;
       if (index === steps.length - 1) nightTimer = setTimeout(showNight,3200);
