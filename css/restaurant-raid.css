@@ -3,6 +3,8 @@
 .restaurant-raid-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; user-select:none; }
 .restaurant-raid-scene > p { position:absolute; top:4%; left:6%; width:88%; margin:0; font-size:clamp(11px,2.7cqh,24px); line-height:1.85; white-space:pre-line; word-break:keep-all; overflow-wrap:anywhere; }
 .restaurant-raid-scene[data-step="0"] > p { top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; font-size:clamp(24px,6cqh,54px); }
+.restaurant-raid-scene[data-step="1"]::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse 68% 78% at 24% 100%,rgba(248,245,237,.8) 0%,rgba(248,245,237,.58) 44%,rgba(248,245,237,.2) 74%,transparent 100%); }
+.restaurant-raid-scene[data-step="1"] > p { top:auto; bottom:5%; left:6%; width:52%; z-index:2; }
 .restaurant-raid-scene[data-step="2"] > p,.restaurant-raid-scene[data-step="3"] > p { color:#fff8ee; }
 .restaurant-raid-scene:focus { outline:none; }
 .restaurant-raid-scene.is-complete { cursor:default; }

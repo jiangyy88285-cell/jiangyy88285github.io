@@ -12,10 +12,7 @@
   user-select: none;
 }
 .tasting-art img.is-visible { opacity: .64; }
-.tasting-wash {
-  position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse at 17% 10%, #f8f5eeeb, #f8f5eed4 24%, #f8f5ee72 43%, transparent 70%);
-}
+.tasting-wash { display: none; }
 .tasting-prose {
   position: relative; width: min(660px, 56%); margin: 0;
   padding: clamp(28px,5vh,65px) 0 30px; margin-left: 5%;

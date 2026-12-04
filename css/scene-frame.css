@@ -47,3 +47,7 @@
   .tasting-choice-row button { font-size: clamp(10px, 2.9cqh, 25px); }
   .tasting-choices h2 { font-size: clamp(13px, 4cqh, 34px); }
 }
+
+/* 第一幕试菜：正文收于左上角。 */
+.tasting-scene .tasting-prose{width:58%;max-width:780px;margin-left:4%;padding-top:4cqh;padding-bottom:16px;font-size:clamp(11px,2.25cqh,19px);line-height:1.7;letter-spacing:.02em}
+@media(max-width:600px){.tasting-scene .tasting-prose{width:65%;font-size:clamp(9px,2.25cqh,13px)}}

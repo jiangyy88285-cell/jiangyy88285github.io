@@ -65,6 +65,10 @@ body.game-mode{display:block;background:#f0ede3;color:#254873}
 .chapter-list button { display:grid; grid-template-columns:40px 1fr 60px; gap:14px; align-items:center; padding:16px 13px; border:1px solid #294b7738; background:#fff9ed; text-align:left; }
 .chapter-list b { font:24px Georgia,serif; color:#b15c43; }.chapter-list small { color:#7b7c72; text-align:right; }
 .chapter-list button:disabled { opacity:.45; cursor:default; }
+.chapter-list button[data-story-chapter] { grid-template-columns:40px 1fr; }
+.chapter-list button[data-story-chapter] > span { position:relative; justify-self:start; }
+.chapter-list button[data-story-chapter]::after { display:none; }
+.chapter-list button[data-story-chapter] > span::after { inset:-18px -24px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23294b77' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M215 22C174 7 95 16 45 49S7 101 30 112C72 132 163 88 197 54S203 7 165 14C117 19 51 55 20 91'/%3E%3Cpath d='M50 85C103 88 153 81 210 83M55 88C106 86 161 86 205 81'/%3E%3C/g%3E%3C/svg%3E"); }
 .memory-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
 .memory-grid article { position:relative; min-height:125px; padding:22px; background:#fffaf0; border-bottom:2px solid #d3c8b2; transform:rotate(-1deg); }
 .memory-grid article:nth-child(even) { transform:rotate(2deg); }
@@ -92,13 +96,15 @@ body.game-mode{display:block;background:#f0ede3;color:#254873}
 :is(.tasting-choice-row button, .choice-scene .story-actions button, .story-option) {
   position: relative; overflow: visible;
 }
-:is(.tasting-choice-row button, .choice-scene .story-actions button, .story-option)::after {
+:is(.tasting-choice-row button, .choice-scene .story-actions button, .story-option)::after,
+.chapter-list button[data-story-chapter] > span::after {
   content: ""; position: absolute; inset: -8px -5px; pointer-events: none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130'%3E%3Cg fill='none' stroke='%23294b77' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M215 22C174 7 95 16 45 49S7 101 30 112C72 132 163 88 197 54S203 7 165 14C117 19 51 55 20 91'/%3E%3Cpath d='M50 85C103 88 153 81 210 83M55 88C106 86 161 86 205 81'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;
   opacity: 0; transform: scale(.94);
   transition: opacity .18s ease, transform .25s ease;
 }
-:is(.tasting-choice-row button, .choice-scene .story-actions button, .story-option):not(:disabled):is(:hover, :active, :focus-visible)::after {
+:is(.tasting-choice-row button, .choice-scene .story-actions button, .story-option):not(:disabled):is(:hover, :active, :focus-visible)::after,
+.chapter-list button[data-story-chapter]:not(:disabled):is(:hover, :active, :focus-visible) > span::after {
   opacity: 1; transform: scale(1);
 }
 .choice-scene .story-actions button::after { filter: brightness(0) invert(1); }
