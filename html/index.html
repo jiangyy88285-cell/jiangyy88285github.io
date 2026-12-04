@@ -2,17 +2,24 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <script>
+    if (/^(?:[1-5]|ending)$/.test(new URLSearchParams(location.search).get("chapter") || "")) {
+      document.documentElement.dataset.chapterJump = "true";
+    }
+  </script>
+  <style>html[data-chapter-jump] #opening-experience { display:none!important; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e1dad2">
   <title>场景 1｜纸张展开</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../css/style.css?v=8">
-  <link rel="stylesheet" href="../css/game.css?v=5">
+  <link rel="stylesheet" href="../css/game.css?v=9">
+  <link rel="stylesheet" href="../css/story-navigation.css?v=1">
   <link rel="stylesheet" href="../css/peace-intro.css?v=5">
   <link rel="stylesheet" href="../css/interview-intro.css?v=1">
   <link rel="stylesheet" href="../css/memory-gallery.css?v=6">
   <link rel="stylesheet" href="../css/restaurant-entrance.css?v=2">
-  <link rel="stylesheet" href="../css/restaurant-tasting.css?v=1">
+  <link rel="stylesheet" href="../css/restaurant-tasting.css?v=2">
   <link rel="stylesheet" href="../css/four-months.css?v=2">
   <link rel="stylesheet" href="../css/dinner-night.css?v=3">
   <link rel="stylesheet" href="../css/bombing.css?v=2">
@@ -31,7 +38,7 @@
   <link rel="stylesheet" href="../css/family-call.css?v=3">
   <link rel="stylesheet" href="../css/za-attack.css?v=2">
   <link rel="stylesheet" href="../css/za-farewell.css?v=1">
-  <link rel="stylesheet" href="../css/restaurant-raid.css?v=1">
+  <link rel="stylesheet" href="../css/restaurant-raid.css?v=6">
   <link rel="stylesheet" href="../css/tony-news.css?v=2">
   <link rel="stylesheet" href="../css/prison-kitchen.css?v=3">
   <link rel="stylesheet" href="../css/prison-chili.css?v=1">
@@ -68,18 +75,18 @@
   <link rel="stylesheet" href="../css/prison-after-ma.css?v=1">
   <link rel="stylesheet" href="../css/prison-rescue-choice.css?v=1">
   <link rel="stylesheet" href="../css/prison-secret-oath.css?v=1">
-  <link rel="stylesheet" href="../css/prison-friday-escape.css?v=1">
+  <link rel="stylesheet" href="../css/prison-friday-escape.css?v=5">
   <link rel="stylesheet" href="../css/prison-desert-flight.css?v=1">
   <link rel="stylesheet" href="../css/prison-border-village.css?v=1">
   <link rel="stylesheet" href="../css/prison-village-night.css?v=1">
   <link rel="stylesheet" href="../css/prison-village-capture.css?v=1">
   <link rel="stylesheet" href="../css/prison-mouth-choice.css?v=2">
-  <link rel="stylesheet" href="../css/prison-homecoming-d.css?v=1">
+  <link rel="stylesheet" href="../css/prison-homecoming-d.css?v=4">
   <link rel="stylesheet" href="../css/prison-restaurant-return-d.css?v=1">
   <link rel="stylesheet" href="../css/prison-reunion-d.css?v=3">
   <link rel="stylesheet" href="../css/prison-self-escape-e.css?v=1">
-  <link rel="stylesheet" href="../css/story-summary.css?v=6">
-  <link rel="stylesheet" href="../css/scene-frame.css?v=69">
+  <link rel="stylesheet" href="../css/story-summary.css?v=17">
+  <link rel="stylesheet" href="../css/scene-frame.css?v=71">
 </head>
 <body>
   <main class="experience" id="opening-experience">
@@ -155,11 +162,11 @@
   </dialog>
   <script src="../js/data.js?v=3"></script>
   <script src="../js/paper-motion.js?v=3"></script>
-  <script src="../js/main.js?v=7"></script>
+  <script src="../js/main.js?v=11"></script>
   <script src="../js/story-data.js?v=3"></script>
-  <script src="../js/game.js?v=4"></script>
+  <script src="../js/game.js?v=6"></script>
   <script src="../js/peace-intro.js?v=4"></script>
-  <script src="../js/story-summary.js?v=3"></script>
+  <script src="../js/story-summary.js?v=14"></script>
   <script src="../js/prison-reunion-d.js?v=4"></script>
   <script src="../js/prison-restaurant-return-d.js?v=2"></script>
   <script src="../js/prison-homecoming-d.js?v=2"></script>
@@ -223,11 +230,12 @@
   <script src="../js/return-home.js?v=3"></script>
   <script src="../js/aftermath.js?v=2"></script>
   <script src="../js/bombing.js?v=4"></script>
-  <script src="../js/dinner-night.js?v=3"></script>
+  <script src="../js/dinner-night.js?v=4"></script>
   <script src="../js/four-months.js?v=2"></script>
-  <script src="../js/restaurant-tasting.js?v=5"></script>
+  <script src="../js/restaurant-tasting.js?v=7"></script>
   <script src="../js/restaurant-entrance.js?v=3"></script>
   <script src="../js/memory-gallery.js?v=11"></script>
   <script src="../js/interview-intro.js?v=4"></script>
+  <script src="../js/story-navigation.js?v=2"></script>
 </body>
 </html>
