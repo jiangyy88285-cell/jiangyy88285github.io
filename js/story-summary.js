@@ -59,7 +59,7 @@
     scene.innerHTML=`<div class="summary-paper"><main class="summary-chapters">
       ${panel('people','그들은……',`<div class="summary-people-scatter">
         <div class="summary-scatter-photos" aria-label="고향을 떠난 사람들의 사진">
-        ${[[0,0,185,209,23.5,0,15,-3],[0,212,237,188,4,30,18,2],[0,402,185,277,10,57,14,-2],[186,0,246,207,60.5,1,18,3],[434,0,240,365,79,29,15,-2],[372,660,302,238,74,61,18,2],[0,680,174,216,27.5,81,14,3],[490,915,184,285,57.5,80,14,-3]].map(([x,y,w,h,left,top,width,angle])=>`<figure style="--left:${left}%;--top:${top}%;--width:${width}%;--angle:${angle}deg;aspect-ratio:${w}/${h}"><img src="../js/images/summary-people-collage.jpg" alt="" loading="lazy" style="width:${675/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%"></figure>`).join('')}
+        ${[[0,0,185,209,23.5,0,15,-3],[0,212,237,188,4,30,18,2],[0,402,185,277,10,57,14,-2],[186,0,246,207,60.5,1,18,3],[434,0,240,365,79,29,15,-2],[372,660,302,238,74,61,18,2],[0,680,174,216,27.5,81,14,3],[490,915,184,285,57.5,80,14,-3]].map(([x,y,w,h,left,top,width,angle])=>`<figure style="--left:${left}%;--top:${top}%;--width:${width}%;--angle:${angle}deg;aspect-ratio:${w}/${h}"><img src="../js/images/summary-people-collage.jpg" alt="" loading="eager" style="width:${675/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%"></figure>`).join('')}
         </div>
         <div class="summary-reading summary-scatter-copy"><p>그들은 전쟁에서 살아남은 사람들입니다. 집을 잃은 아이들이자, 사랑하는 가족을 잃은 부모이며, 고향을 떠날 수밖에 없었던 평범한 사람들입니다. 한때 그들도 우리처럼 평범한 일상과 익숙한 거리, 그리고 미래에 대한 기대를 품고 살았습니다. 그러나 전쟁은 이 모든 것을 바꾸어 놓았습니다.</p><p>전쟁의 불길이 차츰 잦아들어도, 그들은 여전히 무너진 집과 되돌릴 수 없는 상실, 그리고 불확실한 내일을 마주해야 합니다. 누군가는 고향으로 돌아가기를 선택하고, 누군가는 낯선 땅에서 새롭게 뿌리를 내리며, 누군가는 끝내 이루어질 수 없는 재회를 평생 기다립니다.</p></div>
       </div>`)}
