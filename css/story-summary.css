@@ -29,7 +29,7 @@
 .summary-scatter-photos img{position:absolute;max-width:none;height:auto;display:block;filter:sepia(.18) hue-rotate(165deg) saturate(.6);opacity:.82}
 .summary-scatter-copy{width:48%;max-width:620px;font-size:clamp(14px,2.35cqh,18px);line-height:2.1}
 .summary-scatter-source{display:inline-block;margin-top:1em;font-size:11px;color:inherit;opacity:.65;text-underline-offset:3px}
-@media(max-width:600px){.summary-people-scatter{min-height:0;padding:calc(40cqw + 24px) 0 calc(40cqw + 24px)}.summary-scatter-copy{width:100%;font-size:14px}.summary-scatter-photos figure{top:0;width:24%;left:calc(var(--left)*.85)}.summary-scatter-photos figure:nth-child(n+5){top:auto;bottom:0}.summary-scatter-photos figure:nth-child(4n+1){left:0}.summary-scatter-photos figure:nth-child(4n+2){left:25%}.summary-scatter-photos figure:nth-child(4n+3){left:50%}.summary-scatter-photos figure:nth-child(4n){left:75%}}
+@media(max-width:600px){.summary-people-scatter{min-height:100cqh}.summary-scatter-copy{font-size:clamp(8px,1.65cqw,14px);line-height:2.1}}
 
 /* 第三项：叙述后呈现可读的动态横向柱状图。 */
 .summary-waiting-copy{width:100%;max-width:900px}.summary-waiting-copy h3{font-size:clamp(18px,3cqh,25px);font-weight:400;margin:2em 0 1em}.summary-waiting-emphasis{margin-block:2.5em!important;text-align:center}

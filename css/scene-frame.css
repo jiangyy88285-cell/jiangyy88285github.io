@@ -51,3 +51,6 @@
 /* 第一幕试菜：正文收于左上角。 */
 .tasting-scene .tasting-prose{width:58%;max-width:780px;margin-left:4%;padding-top:4cqh;padding-bottom:16px;font-size:clamp(11px,2.25cqh,19px);line-height:1.7;letter-spacing:.02em}
 @media(max-width:600px){.tasting-scene .tasting-prose{width:65%;font-size:clamp(9px,2.25cqh,13px)}}
+
+@font-face{font-family:StoryMobileSerif;src:url("fonts/StoryMobileSerif.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@media(max-width:750px){[class$="-scene"],.story-summary,.game-view,.game-dialog,.memory-gallery,.restaurant-entrance{font-family:StoryMobileSerif,"Noto Serif KR",serif!important}}
